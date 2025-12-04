@@ -1,0 +1,132 @@
+// Protocol Buffer definitions for Simple Todo System
+// Version: 1.0.0
+// Branch: 001-simple-todo
+
+syntax = "proto3";
+
+package todo.v1;
+
+option go_package = "github.com/todo-cursor/api/gen/todov1;todov1";
+
+import "google/protobuf/timestamp.proto";
+
+// Todo represents a single task item in the todo list.
+message Todo {
+  // Unique identifier (UUID format)
+  string id = 1;
+  
+  // Task description text (max 500 characters)
+  string title = 2;
+  
+  // Completion status
+  bool completed = 3;
+  
+  // Creation timestamp
+  google.protobuf.Timestamp created_at = 4;
+  
+  // Last modification timestamp
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+// ============================================================================
+// CREATE TODO
+// ============================================================================
+
+// CreateTodoRequest is the request to create a new todo item.
+// Maps to: POST /api/todos
+message CreateTodoRequest {
+  // Task description text (required, max 500 characters)
+  // Will be trimmed of leading/trailing whitespace
+  string title = 1;
+}
+
+// CreateTodoResponse is the response after creating a todo.
+message CreateTodoResponse {
+  // The created todo item
+  Todo todo = 1;
+}
+
+// ============================================================================
+// LIST TODOS
+// ============================================================================
+
+// ListTodosRequest is the request to list all todos.
+// Maps to: GET /api/todos
+message ListTodosRequest {
+  // No parameters - returns all todos
+  // Future: could add pagination, filtering
+}
+
+// ListTodosResponse is the response containing all todos.
+message ListTodosResponse {
+  // List of all todos, ordered by created_at DESC (newest first)
+  repeated Todo todos = 1;
+}
+
+// ============================================================================
+// GET TODO
+// ============================================================================
+
+// GetTodoRequest is the request to get a single todo by ID.
+// Maps to: GET /api/todos/{id}
+message GetTodoRequest {
+  // Todo ID (UUID format)
+  string id = 1;
+}
+
+// GetTodoResponse is the response containing a single todo.
+message GetTodoResponse {
+  // The requested todo item
+  Todo todo = 1;
+}
+
+// ============================================================================
+// UPDATE TODO (Toggle Completion)
+// ============================================================================
+
+// UpdateTodoRequest is the request to update a todo's completion status.
+// Maps to: PATCH /api/todos/{id}
+message UpdateTodoRequest {
+  // Todo ID (UUID format)
+  string id = 1;
+  
+  // New completion status
+  bool completed = 2;
+}
+
+// UpdateTodoResponse is the response after updating a todo.
+message UpdateTodoResponse {
+  // The updated todo item
+  Todo todo = 1;
+}
+
+// ============================================================================
+// DELETE TODO
+// ============================================================================
+
+// DeleteTodoRequest is the request to delete a todo.
+// Maps to: DELETE /api/todos/{id}
+message DeleteTodoRequest {
+  // Todo ID (UUID format)
+  string id = 1;
+}
+
+// DeleteTodoResponse is the response after deleting a todo.
+// Empty response indicates success.
+message DeleteTodoResponse {
+  // Empty - 204 No Content on success
+}
+
+// ============================================================================
+// ERROR RESPONSES
+// ============================================================================
+
+// ErrorResponse represents an error returned by the API.
+message ErrorResponse {
+  // Machine-readable error code (e.g., "EMPTY_TITLE", "TODO_NOT_FOUND")
+  string code = 1;
+  
+  // Human-readable error message
+  string message = 2;
+}
+

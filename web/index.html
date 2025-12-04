@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>todos</h1>
+            <p class="subtitle">A very simple todo system</p>
+        </header>
+
+        <main class="main">
+            <!-- Add Todo Form -->
+            <form id="todo-form" class="todo-form">
+                <input 
+                    type="text" 
+                    id="todo-input" 
+                    class="todo-input"
+                    placeholder="What needs to be done?"
+                    maxlength="500"
+                    autocomplete="off"
+                    autofocus
+                >
+                <button type="submit" class="add-btn" aria-label="Add todo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-message" hidden></div>
+
+            <!-- Todo List -->
+            <ul id="todo-list" class="todo-list"></ul>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" hidden>
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                    <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                    <path d="M9 14l2 2 4-4"></path>
+                </svg>
+                <p>No todos yet</p>
+                <span>Add a task to get started</span>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading todos...</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p id="todo-count" class="todo-count"></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

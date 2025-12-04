@@ -1,0 +1,49 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+go.work.sum
+
+# Binaries
+/bin/
+/dist/
+
+# Vendor (if using go mod vendor)
+/vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Coverage
+coverage.out
+coverage.html
+*.coverprofile
+
+# Test artifacts
+*.log
+
+# Build
+/build/
+
+# Temporary files
+*.tmp
+*.temp
+
